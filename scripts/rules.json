@@ -1,0 +1,219 @@
+{
+  "$comment": "校验规则配置：scripts/check-templates.ps1 只做通用断言，规则与中文关键词都放这里。新增语言模板时改本文件即可，不要改脚本。",
+  "templates": [
+    {
+      "file": "docs/cpp/template.md",
+      "source": "parts/cpp.md",
+      "profile": "desktop",
+      "markers": ["C++20", "Qt6", "CMakePresets.json", "windeployqt", "MSVC", "禁止使用 MinGW"]
+    },
+    {
+      "file": "docs/python/template.md",
+      "source": "parts/python.md",
+      "profile": "desktop",
+      "markers": ["PySide6", "PyInstaller", "--onedir", "uv.lock", "pytest"]
+    },
+    {
+      "file": "docs/java/template.md",
+      "source": "parts/java.md",
+      "profile": "generic",
+      "markers": ["Java 17", "jar", "centos-run.md", "MySQL 8.0+"]
+    },
+    {
+      "file": "docs/rust/template.md",
+      "source": "parts/rust.md",
+      "profile": "generic",
+      "markers": ["Cargo", "exe", "clippy"]
+    },
+    {
+      "file": "docs/android/template.md",
+      "source": "parts/android.md",
+      "profile": "generic",
+      "markers": ["Kotlin", "apk", "minSdk = 29", "MySQL 8.0+", "apksigner"]
+    },
+    {
+      "file": "docs/vue/template.md",
+      "source": "parts/vue.md",
+      "profile": "generic",
+      "markers": ["npm run serve", "npm run build", "nginx", "Vue 3", "开发阶段不执行 `npm run build`"]
+    },
+    {
+      "file": "docs/ts/template.md",
+      "source": "parts/ts.md",
+      "profile": "generic",
+      "markers": ["TypeScript", "cordis.patch.yml", "dsh.bundle.patch", "window.__ModuleLoader__", "dsh plugin", "tsc"]
+    }
+  ],
+
+  "requiredHeadings": ["V0", "V1", "V2", "L0", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10", "L11"],
+  "allowedPlaceholders": ["AUTHOR", "YYYY.M", "SOFTWARE_NAME", "VERSION"],
+
+  "protocolPhrases": {
+    "natural-language input": "自然语言",
+    "requirement digest": "需求理解",
+    "no-requirements branch": "没有需求"
+  },
+  "forbiddenPhrases": ["只填写", "只填这一节", "需要填写或确认"],
+  "userFacingPhrase": "面向使用者",
+  "developerDocRef": "docs/develop-readme.md",
+  "staleYearPattern": "2026\\.9",
+  "hardcodedCopyrightPattern": "Copyright[^\\r\\n]*?\\b20\\d\\d\\.\\d",
+  "minChecklistItems": 20,
+  "maxLineLength": 260,
+
+  "uiTemplates": ["docs/cpp/template.md", "docs/python/template.md", "docs/android/template.md", "docs/vue/template.md", "docs/ts/template.md"],
+  "uiPhrases": ["现代化设计风格", "简洁大气", "核心功能操作区域", "骨架", "过渡", "浅色主题", "抽屉"],
+
+  "noDatabaseTemplates": ["docs/cpp/template.md", "docs/python/template.md", "docs/rust/template.md", "docs/vue/template.md", "docs/ts/template.md"],
+  "databaseLeakPattern": "sqlx|jdbc:mysql|mysql://|pymysql|mysql-connector|MySQL\\.Connector",
+
+  "updateCheckTemplates": ["docs/cpp/template.md", "docs/python/template.md", "docs/rust/template.md", "docs/android/template.md"],
+  "updateCheckMarkers": ["L6.8", "gitee.com/api/v5/repos/{owner}/{repo}/releases/latest", "tag_name", "browser_download_url"],
+  "noUpdateCheckTemplates": ["docs/java/template.md", "docs/vue/template.md", "docs/ts/template.md"],
+  "noUpdateCheckPattern": "gitee\\.com/api/v5",
+
+  "vueTemplate": "docs/vue/template.md",
+  "vueNoNpmPhrase": "AI 不执行任何 npm 命令",
+  "vueNoBuildPhrase": "开发阶段不执行 `npm run build`",
+
+  "tsTemplate": "docs/ts/template.md",
+  "tsContract": ["dsh.bundle.patch", "dsh.client", "window.__ModuleLoader__", "ctx.effect", "ctx.tools.register", "cordis.patch.yml"],
+  "tsNoSelfUpdatePhrase": "不做自更新",
+  "tsImportPattern": "(?m)^\\s*import[^\\r\\n]*@deepseek-ai/",
+
+  "androidGuide": "docs/android/environment.md",
+
+  "docFiles": [
+    "readme.md",
+    "AGENTS.md",
+    "docs/readme.md",
+    "docs/develop-readme.md",
+    "docs/license.md",
+    "docs/android/environment.md",
+    "docs/examples/conversation.md"
+  ],
+
+  "requiredFiles": [
+    "AGENTS.md",
+    "readme.md",
+    "VERSION",
+    "LICENSE",
+    ".gitignore",
+    ".gitattributes",
+    "docs/readme.md",
+    "docs/develop-readme.md",
+    "docs/license.md",
+    "docs/cpp/template.md",
+    "docs/python/template.md",
+    "docs/java/template.md",
+    "docs/rust/template.md",
+    "docs/android/template.md",
+    "docs/vue/template.md",
+    "docs/ts/template.md",
+    "docs/android/environment.md",
+    "docs/examples/conversation.md",
+    "parts/cpp.md",
+    "parts/python.md",
+    "parts/java.md",
+    "parts/rust.md",
+    "parts/android.md",
+    "parts/vue.md",
+    "parts/ts.md",
+    "parts/final-release-inno.md",
+    "parts/common/usage.md",
+    "parts/common/env-paths.md",
+    "parts/common/l6-7-zip.md",
+    "parts/common/l4-ui.md",
+    "cache/screenshots/.gitkeep",
+    "cache/images/.gitkeep",
+    "cache/diagrams/.gitkeep",
+    "cache/videos/.gitkeep",
+    "tests/run-tests.ps1",
+    "scripts/build-templates.ps1",
+    "scripts/check-templates.ps1",
+    "scripts/rules.json"
+  ],
+
+  "removedFiles": [
+    "parts/common/usage-generic.md",
+    "parts/common/v0-v1-v2-generic.md",
+    "parts/common/l1-version-generic.md",
+    "parts/common/l6-3-docs-generic.md",
+    "parts/common/l6-6-version-txt-generic.md",
+    "parts/common/l11-items-generic.md"
+  ],
+
+  "legacyPaths": ["templates", "guides", "examples", "CHANGELOG.md", "LICENSE-SCOPE.md", "docs/develop_readme.md", "docs/develop.md"],
+  "allowedRootMarkdown": ["readme.md", "AGENTS.md"],
+
+  "cacheDirs": ["cache/screenshots", "cache/images", "cache/diagrams", "cache/videos"],
+
+  "crossRules": [
+    {
+      "id": "env-paths",
+      "description": "所有模板必须写明开发工具链统一装在 D:\\Develop\\Serve 下",
+      "files": "all",
+      "mustContain": ["D:\\Develop\\Serve", "DEV_SERVE"]
+    },
+    {
+      "id": "release-package",
+      "description": "可打包的模板必须有 release/ 交付压缩包规则与 SHA256SUMS",
+      "files": ["docs/cpp/template.md", "docs/python/template.md", "docs/java/template.md", "docs/rust/template.md", "docs/android/template.md", "docs/ts/template.md"],
+      "mustContain": ["release/", "SHA256SUMS.txt"]
+    },
+    {
+      "id": "readme-screening",
+      "description": "所有模板的根 README 必须是宣发版面并含主界面截图位",
+      "files": "all",
+      "mustContain": ["主界面截图", "docs/images/main-ui.png"]
+    },
+    {
+      "id": "session-version",
+      "description": "所有模板必须有会话结束的版本提交规则",
+      "files": "all",
+      "mustContain": ["vMM.DD-N", "git push", "不重新构建"]
+    },
+    {
+      "id": "single-layer-zip",
+      "description": "压缩包解压后只允许一层项目名目录",
+      "files": ["docs/cpp/template.md", "docs/python/template.md", "docs/java/template.md", "docs/rust/template.md", "docs/android/template.md", "docs/ts/template.md"],
+      "mustContain": ["只允许一层目录"]
+    },
+    {
+      "id": "app-icon",
+      "description": "有 exe 的模板必须用项目根 app.ico，并说明未提供时自行生成",
+      "files": ["docs/cpp/template.md", "docs/python/template.md", "docs/rust/template.md"],
+      "mustContain": ["app.ico", "未提供时自行生成"]
+    },
+    {
+      "id": "tray-tooltip",
+      "description": "托盘悬浮提示只写中文软件名，不带版权尾标、英文名与版本号",
+      "files": ["docs/cpp/template.md", "docs/python/template.md"],
+      "mustContain": ["托盘悬浮提示"],
+      "mustNotContain": ["托盘提示：同主窗口标题"]
+    }
+  ],
+
+  "agentLanguages": ["C++", "Python", "Java", "Rust", "Android", "Vue", "TypeScript"],
+  "agentPhrases": ["插件", "docs/", "cache/"],
+
+  "repositoryReadme": "readme.md",
+  "repositoryReadmePhrases": ["自然语言", "面向使用者"],
+  "repositoryReadmeBannedPhrases": ["只填写", "需要填写"],
+  "readmeVersionLabel": "当前版本",
+  "readmeCopyrightPattern": "Copyright[^\\r\\n]*?20\\d\\d\\.\\d\\d\\s*[-~—]\\s*20\\d\\d\\.\\d\\d",
+  "readmeImagePattern": "<img\\s|!\\[",
+
+  "developerDocs": ["docs/readme.md", "docs/develop-readme.md"],
+  "developerPhrase": "开发者",
+
+  "scriptFiles": ["scripts/build-templates.ps1", "scripts/check-templates.ps1", "tests/run-tests.ps1"],
+  "conversationExample": "docs/examples/conversation.md",
+  "conversationExamplePhrases": ["需求理解"],
+
+  "versionFile": "VERSION",
+  "versionPattern": "^\\d+\\.\\d+\\.\\d+$",
+  "changelogFile": "docs/develop-readme.md",
+  "changelogAnchor": "## 变更记录",
+  "changelogEntryPattern": "(?m)^### (\\d+\\.\\d+\\.\\d+) "
+}
